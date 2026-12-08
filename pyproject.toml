@@ -1,0 +1,29 @@
+[project]
+name = "wager-market"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2",
+    "mcp>=1.12,<2",
+    "litellm",
+    "typer",
+    "rich",
+    "fastapi",
+    "uvicorn",
+    "websockets>=17.4",
+]
+[project.scripts]
+wager = "wager.cli:app"
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+wager = ["schema.sql","ui/static/*.html"]
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "httpx"]
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+asyncio_default_fixture_loop_scope = "function"
